@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glassmorphism Rock Paper Scissors</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff4e50, #f9d423);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.choices {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.choice-btn {
+    flex: 1;
+    margin: 0 5px;
+    padding: 15px;
+    font-size: 24px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transition: 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.choice-btn:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: rgba(255,255,255,0.35);
+}
+
+.choice-btn:active {
+    transform: scale(0.95);
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 20px;
+    min-height: 50px;
+    transition: 0.3s ease;
+}
+
+.pop {
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#score {
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.reset-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    transition: 0.3s;
+}
+
+.reset-btn:hover {
+    background: rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Rock Paper Scissors</h1>
+
+    <div class="choices">
+        <button class="choice-btn" onclick="playGame('rock')">🪨</button>
+        <button class="choice-btn" onclick="playGame('paper')">📄</button>
+        <button class="choice-btn" onclick="playGame('scissors')">✂️</button>
+    </div>
+
+    <div id="result"></div>
+    <div id="score">You: 0 | Computer: 0</div>
+
+    <button class="reset-btn" onclick="resetGame()">Reset</button>
+</div>
+
+<script>
+let userScore = 0;
+let computerScore = 0;
+
+function playGame(userChoice) {
+    const choices = ['rock', 'paper', 'scissors'];
+    const computerChoice = choices[Math.floor(Math.random() * 3)];
+    const resultDiv = document.getElementById("result");
+
+    let resultText = "";
+
+    if (userChoice === computerChoice) {
+        resultText = "It's a Draw 🤝";
+    } else if (
+        (userChoice === 'rock' && computerChoice === 'scissors') ||
+        (userChoice === 'paper' && computerChoice === 'rock') ||
+        (userChoice === 'scissors' && computerChoice === 'paper')
+    ) {
+        resultText = "You Win! 🎉";
+        userScore++;
+    } else {
+        resultText = "Computer Wins! 🤖";
+        computerScore++;
+    }
+
+    resultDiv.innerHTML = `
+        You: <b>${userChoice}</b><br>
+        Computer: <b>${computerChoice}</b><br>
+        <strong>${resultText}</strong>
+    `;
+
+    resultDiv.classList.remove("pop");
+    void resultDiv.offsetWidth;
+    resultDiv.classList.add("pop");
+
+    document.getElementById("score").innerText =
+        `You: ${userScore} | Computer: ${computerScore}`;
+}
+
+function resetGame() {
+    userScore = 0;
+    computerScore = 0;
+    document.getElementById("score").innerText = "You: 0 | Computer: 0";
+    document.getElementById("result").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
